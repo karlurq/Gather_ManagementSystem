@@ -1,0 +1,79 @@
+/* Light / dark switch, and everything dark mode changes. Loaded last.
+   Dark values are wrapped in `screen`, so printing always uses the light colours. */
+
+.theme-toggle { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .22); background: transparent; color: #cfe3f2; transition: background .2s, color .2s, border-color .2s; }
+.theme-toggle:hover { background: rgba(255, 255, 255, .1); border-color: var(--sun); color: #fff; }
+.side .brand .theme-toggle { margin: -4px 0 -4px auto; }
+.mobile-bar .theme-toggle { margin-left: auto; }
+.mobile-bar .theme-toggle ~ .bell { margin-left: 0; }
+.auth-theme { position: absolute; top: 24px; right: clamp(20px, 4vw, 44px); border-color: var(--line-2); background: var(--paper); color: var(--ink-2); }
+.auth-theme:hover { background: var(--brand-wash); color: var(--brand-text-deep); border-color: var(--brand); }
+@media (max-width: 900px) { .auth-theme { top: 18px; } }
+@media (max-width: 480px) { .lp-nav-end { gap: 6px; } }
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0f2234; --mist: #081522; --wash: #172f46;
+    --ink: #e8f2fa; --ink-2: #bacddd; --ink-3: #8fa8bd;
+    --line: #213c55; --line-2: #325474;
+    --brand-wash: color-mix(in srgb, var(--brand) 24%, var(--paper));
+    --brand-text: color-mix(in srgb, var(--brand) 45%, #fff);
+    --brand-text-deep: color-mix(in srgb, var(--brand) 30%, #fff);
+    --sun-wash: #352a10;
+    --go: #52d8a4; --go-wash: #10382e;
+    --warn: #ffc261; --warn-wash: #3a2b10;
+    --bad: #ff8fa4; --bad-wash: #3f1a29;
+    --shadow-card: 0 1px 0 rgba(0, 0, 0, .25), 0 12px 28px -22px rgba(0, 0, 0, .8);
+    --shadow-lift: 0 22px 40px -24px rgba(0, 0, 0, .85);
+  }
+
+  /* The ticket and event cards drawn on the landing and sign-in artwork are "paper" objects: they stay light. */
+  :root[data-theme="dark"] :is(.stage, .auth-stage) {
+    color-scheme: light;
+    --paper: #ffffff; --mist: #f4f9fc; --wash: #eaf3f9; --ink: #0c2033; --ink-2: #3d5468; --ink-3: #5a6f82; --line: #d9e6ef; --line-2: #c2d4e1;
+    --brand-wash: var(--brand-wash-light, #e3f0fc); --brand-text: var(--brand); --brand-text-deep: var(--brand-deep);
+    --go: #0b7a52; --go-wash: #dff5ec; --warn: #9a5200; --warn-wash: #fff1d9; --bad: #be2a4c; --bad-wash: #fde8ee;
+  }
+
+  :root[data-theme="dark"] {
+    /* buttons that used the dark text colour as their fill */
+    .btn.primary:not(.danger), .btn.primary:not(.danger):hover:not(:disabled), .send { background-color: var(--brand-deep); color: #fff; }
+    .send:not(:hover) { background: var(--grad-brand); }
+    .btn.primary:not(.danger):hover:not(:disabled) { border-color: var(--sky); }
+    .btn.primary.danger, .btn.primary.danger:hover:not(:disabled) { background: linear-gradient(120deg, #8c1d34, #b82848); border-color: #b82848; color: #fff; }
+    .btn.primary.danger::before { background: #8c1d34; }
+    .skip { background: var(--night-900); }
+
+    /* light status colours need dark text on top */
+    .badge, .ok-chip, .av.a2, .blk.b { color: var(--night-950); }
+
+    /* hard-coded dark text on tinted boxes */
+    .banner, .msg.assistant.error { color: #ffc2cd; }
+    .notice, .tm-gaps { color: #ffd9a0; }
+
+    /* pale gradient ends */
+    .tag { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+    .tag.open, .tag.live { background: var(--go-wash); }
+    .tag.draft { background: var(--warn-wash); }
+    .tag.cancelled { background: var(--bad-wash); }
+
+    .side { border-right: 1px solid rgba(255, 255, 255, .07); }
+
+    /* the big day number is gradient-filled text */
+    .date-block b { background-image: linear-gradient(120deg, var(--brand-text), var(--brand-text-deep)); }
+    .wz-steps button:hover:not(:disabled) { background: rgba(255, 255, 255, .06); }
+    .banner-tools .btn { background: rgba(15, 34, 52, .94); }
+
+    /* landing page */
+    .track { background: rgba(255, 255, 255, .05); }
+    .ring-bg { stroke: var(--line); }
+    .t-sky .g { background: #11304a; }
+    .aud.att { border-color: #5c4a1f; }
+    .aud.org, .lp-btn.ink { box-shadow: inset 0 0 0 1px var(--line-2); }
+  }
+
+  /* Fields without their own background would get the browser's grey. Zero specificity, so any component rule wins. */
+  :where(:root[data-theme="dark"]) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) { background-color: var(--paper); }
+}

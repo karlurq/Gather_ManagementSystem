@@ -1,0 +1,86 @@
+/* =====================================================================
+   Account settings, profile pictures, event banners and photos, QR image upload.
+   Loaded last (see main.tsx), so it only adds. Colours come from the theme variables, so the accent colour applies here too.
+   ===================================================================== */
+
+/* ---------- profile pictures ---------- */
+.avatar { flex: none; display: inline-grid; place-items: center; border-radius: 50%; object-fit: cover; background: var(--sun); color: var(--night-900);
+  font-weight: 700; letter-spacing: 0; line-height: 1; user-select: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, .18); }
+.avatar-btn { flex: none; display: inline-grid; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; transition: transform .2s var(--ease-spring, ease); }
+.avatar-btn:hover { transform: scale(1.08); }
+.avatar-btn:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+.account .avatar-btn { margin-right: 2px; }
+.avatar-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.avatar-row .avatar { box-shadow: 0 0 0 1px var(--line-2); }
+.avatar-row > div { display: grid; gap: 4px; justify-items: start; }
+.avatar-row .row-actions { margin-top: 4px; align-items: center; }
+
+/* ---------- accent colour choices ---------- */
+.swatches { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.swatches legend { font-weight: 500; font-size: 13.5px; color: var(--ink-2); padding: 0; margin-bottom: 8px; float: left; width: 100%; }
+.swatches label { position: relative; display: inline-grid; cursor: pointer; }
+.swatches input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.swatches i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); transition: transform .15s; }
+.swatches label:hover i { transform: scale(1.1); }
+.swatches label.on i { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink-2); }
+.swatches input:focus-visible + i { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- deleting an account ---------- */
+.danger-zone { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.danger-zone > div { display: grid; gap: 2px; }
+.btn.danger-outline { color: var(--bad); border-color: var(--bad); }
+.btn.danger-outline:hover:not(:disabled) { background: var(--bad-wash); color: var(--bad); border-color: var(--bad); }
+.notice.warn { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 12px; }
+.notice.warn svg { flex: none; margin-top: 2px; }
+.consequences { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
+.consequences b { color: var(--ink); }
+.btn.primary.danger:disabled { opacity: .5; }
+
+/* ---------- event banner, photos ---------- */
+.event-banner { display: block; width: 100%; aspect-ratio: 16 / 6; object-fit: cover; border-radius: 12px; margin: 0 0 14px; background: var(--wash); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 12px 0; }
+.gallery a { display: block; border-radius: 8px; overflow: hidden; background: var(--wash); }
+.gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .25s; }
+.gallery a:hover img { transform: scale(1.05); }
+.gallery a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.listing-thumb { flex: none; width: 104px; height: 66px; object-fit: cover; border-radius: 8px; background: var(--wash); }
+.listing { gap: 14px; }
+.listing .event-main { flex: 1; min-width: 0; }
+
+/* ---------- the event form's banner and photos ---------- */
+.media-editor { border: 1px solid var(--line-2); border-radius: 10px; padding: 12px; margin: 0; display: grid; gap: 12px; }
+.media-editor legend { font-weight: 500; font-size: 13.5px; color: var(--ink-2); padding: 0 6px; }
+.banner-add { display: grid; justify-items: center; gap: 4px; padding: 22px 14px; border: 1.5px dashed var(--line-2); border-radius: 12px; background: var(--mist); color: var(--ink-2);
+  cursor: pointer; font: inherit; text-align: center; transition: border-color .2s, background .2s; }
+.banner-add:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-wash); color: var(--brand-text-deep); }
+.banner-add:disabled { opacity: .6; cursor: progress; }
+.banner-add b { color: var(--ink); font-weight: 600; }
+.banner-add span { font-size: 12.5px; color: var(--ink-3); max-width: 38ch; }
+.banner-edit { position: relative; }
+.banner-edit img { display: block; width: 100%; aspect-ratio: 16 / 6; object-fit: cover; border-radius: 12px; background: var(--wash); }
+.banner-tools { position: absolute; right: 8px; top: 8px; display: flex; gap: 6px; }
+.banner-tools .btn { background: rgba(255, 255, 255, .94); }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.photo-grid figure { position: relative; margin: 0; }
+.photo-grid figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: var(--wash); }
+.photo-grid figure.new img { outline: 2px solid var(--brand); outline-offset: -2px; }
+.photo-grid figure button { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: 0; display: grid; place-items: center;
+  background: rgba(10, 31, 51, .78); color: #fff; cursor: pointer; }
+.photo-grid figure button:hover { background: var(--bad); }
+.photo-add { display: grid; place-items: center; align-content: center; gap: 2px; aspect-ratio: 4 / 3; border: 1.5px dashed var(--line-2); border-radius: 8px; background: var(--mist);
+  color: var(--ink-3); font: inherit; font-size: 12.5px; cursor: pointer; }
+.photo-add:hover:not(:disabled) { border-color: var(--brand); color: var(--brand-text-deep); background: var(--brand-wash); }
+
+/* ---------- QR image upload on the joiner's Scan page ---------- */
+.scan-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.scan-box { border: 1.5px solid transparent; border-radius: 12px; padding: 2px; transition: background .2s, border-color .2s; }
+.scan-box.drop-over { border-color: var(--brand); border-style: dashed; background: var(--brand-wash); }
+.drop-hint { margin: -4px 0 0; }
+
+@media (max-width: 720px) {
+  .listing-thumb { width: 100%; height: 120px; }
+  .danger-zone { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-btn, .swatches i, .gallery img { transition: none; }
+}
